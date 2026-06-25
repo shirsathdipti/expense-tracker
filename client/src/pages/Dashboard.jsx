@@ -109,15 +109,23 @@ const Dashboard = () => {
       <nav className="bg-green-600 text-white px-6 py-4 shadow-md">
         <div className="container mx-auto flex justify-between items-center">
           <h1 className="text-2xl font-bold">💰 Expense Tracker</h1>
-          <div className="flex items-center gap-4">
-            <span>Hi, {user?.name}!</span>
-            <button
-              onClick={handleLogout}
-              className="bg-white text-green-600 px-4 py-1 rounded hover:bg-green-100"
-            >
-              Logout
-            </button>
-          </div>
+         <div className="flex items-center gap-4">
+  <span>Hi, {user?.name}!</span>
+  {user?.role === 'admin' && (
+    <button
+      onClick={() => navigate('/admin')}
+      className="bg-yellow-400 text-green-800 px-4 py-1 rounded hover:bg-yellow-500"
+    >
+      👑 Admin Panel
+    </button>
+  )}
+  <button
+    onClick={handleLogout}
+    className="bg-white text-green-600 px-4 py-1 rounded hover:bg-green-100"
+  >
+    Logout
+  </button>
+</div>
         </div>
       </nav>
 
